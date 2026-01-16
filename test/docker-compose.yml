@@ -1,0 +1,15 @@
+services:
+  db:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+  api:
+    build: .
+    command: npm run start:dev 
+    environment:
+      - JWT_SECRET=d58d415f6a66ca74c72cc51df420032591f8c4cc3a5c27f246d3385e2c658131
+      - DATABASE_URL=mongodb://db:27017/pet_app
+    ports:
+      - "3000:3000"
+    depends_on:
+      - db
